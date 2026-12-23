@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, FocusEvent} from 'react';
 import { useAppTheme } from './themeProvider';
 import { themes } from './themes';
 import styles from './ThemeMenu.module.css';
@@ -8,11 +8,14 @@ import styles from './ThemeMenu.module.css';
 export default function ThemeMenu() {
     const [isOpen, setIsOpen] = useState(false);
     const { theme: activeTheme, selectTheme } = useAppTheme();
+    const handleBlur = (event: FocusEvent<HTMLDivElement>) => {
+        const focusIsStillInside = event.currentTarget.contains(event.relatedTarget);
+        if (!focusIsStillInside) setIsOpen(false);
+    }
 
     return (
-        <div className={styles.menu}>
-            {isOpen && (
-                <div className={styles.panel}>
+        <div className={styles.menu} tabIndex={-1} onBlur={handleBlur}>
+                <div className={`${styles.panel} ${isOpen ? styles.panelOpen : ""}`}>
                     {themes.map((theme) => (
                         <button
                             key={theme.id}
@@ -25,8 +28,7 @@ export default function ThemeMenu() {
                             title={theme.name}
                         />
                     ))}
-                </div>
-            )}
+            </div>
             <button type="button" className={styles.toggle} onClick={() => setIsOpen(!isOpen)} aria-expanded={isOpen}>
                 Colors
             </button>

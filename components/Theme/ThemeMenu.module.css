@@ -18,9 +18,30 @@
 }
 
 .panel {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 0.75rem);
     display: flex;
     gap: 0.75rem;
+    width: max-content;
     padding: 0.75rem;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(0.5rem) scale(0.95);
+    transform-origin: bottom right;
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+}
+
+.panelOpen {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .panel {
+        transition: none;
+    }
 }
 
 .toggle {
