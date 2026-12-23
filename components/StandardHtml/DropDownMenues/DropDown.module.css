@@ -11,3 +11,8 @@
   border-radius: 0.5rem;
   cursor: pointer;
 }
+
+.DropDownMenu:hover,
+.DropDownMenu:focus {
+    border-color: var(--app-accent);
+}

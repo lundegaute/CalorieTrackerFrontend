@@ -1,8 +1,5 @@
 "use client";
-import { DetailedCompleteOverviewDTO } from "@/Types/DetailedTypes";
 import DropDownStyles from "./DropDown.module.css";
-import { Select, MenuItem, ListItemIcon, ListItemText } from '@mui/material';
-import DeleteIcon from '@mui/icons-material/Delete';
 
 interface BasicItem {
     id: number;

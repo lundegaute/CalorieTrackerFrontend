@@ -1,16 +1,15 @@
-import { DetailedMealComponentDTO, DetailedMealDTO,  DetailedFoodDTO, ApiResponse} from "@/Types/DetailedTypes";
+import { DetailedMealComponentDTO, DetailedMealDTO,  DetailedFoodDTO} from "@/Types/DetailedTypes";
 import DetailedFoodSearch from "@/components/DetailedComponents/DetailedSearch/DetailedFoodSearch";
 import { DetailedMealComponentRequest, UpdateDetailedMealComponentRequest } from "@/Types/DetailedRequests";
 import AddFoodRow from "@/components/Tables/DetailedTables/AddFoodRow";
 import { DetailedDelete } from "@/Fetch/DetailedFetch/DetailedDelete";
-import {Button, TextField, Tooltip} from '@mui/material';
+import {Button, TextField} from '@mui/material';
 import styles from "./DetailedMealComponent.module.css";
 import tableStyles from "./DetailedTable.module.css";
 import { useQueryClient } from "@tanstack/react-query";
 import DeleteIcon from '@mui/icons-material/Delete';
 import CreateIcon from '@mui/icons-material/Create';
-import AddIcon from '@mui/icons-material/Add';
-import {KeyboardEventHandler, useState} from "react";
+import { useState} from "react";
 import { fetchDetailedPost } from "@/Fetch/fetchDetailedPost";
 import { fetchDetailedPut } from "@/Fetch/DetailedFetch/DetailedPut";
 
@@ -22,7 +21,7 @@ export default function DetailedMealComponents({detailedMealDTO}: {detailedMealD
 
 
     const addNewMealComponent = async (food: DetailedMealComponentRequest) => {
-        const result = await fetchDetailedPost<ApiResponse<string>, DetailedMealComponentRequest>("/api/DetailedMealComponents", food)
+        const result = await fetchDetailedPost<string, DetailedMealComponentRequest>("/api/DetailedMealComponents", food)
         if (result.isSuccess)
             queryClient.invalidateQueries();
         else

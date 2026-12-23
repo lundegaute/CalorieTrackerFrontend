@@ -1,5 +1,5 @@
 'use client';
-import { useState, useEffect, useCallback } from 'react';
+import { useCallback } from 'react';
 import ToggleButton from '@mui/material/ToggleButton';
 import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 
@@ -12,13 +12,9 @@ interface toggleButtonProps {
 
 export function ToggleButtons({ names, value, setFunction, isDisabled = false }: toggleButtonProps) {
 
-    const handleChange = useCallback(
-        (event: React.MouseEvent<HTMLElement>, newValue: string) => {
-            if (!newValue) return;
-            else setFunction(newValue);
-        },
-        [value]
-    );
+    const handleChange = (event: React.MouseEvent<HTMLElement>, newValue: string | null) => {
+        if (newValue) setFunction(newValue);
+    };
 
     return (
         <div>
