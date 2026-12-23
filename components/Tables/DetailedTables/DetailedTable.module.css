@@ -1,0 +1,55 @@
+.wrapper {
+    overflow-x: auto;
+        background-color: rgba(30, 41, 59, 0.4);
+    border: 1px solid rgba(51, 65, 85, 0.5);
+    border-radius: 0.75rem;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(4px);
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    text-align: center;
+}
+
+.table th {
+    padding: 1rem 1.5rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--app-text-muted);
+}
+
+.table td {
+    padding: 1rem 0.5rem;
+}
+
+.table tbody tr {
+    border-top: 1px solid var(--app-card-border);
+}
+
+.table tbody tr:hover {
+    background: color-mix(in srgb, var(--app-text) 5%, transparent);
+}
+
+.name {
+    font-weight: 500;
+}
+
+.number {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--app-accent);
+}
+
+.searchBar {
+    padding: 1rem 1.5rem;
+    border-block: 1px solid var(--app-card-border);
+}
+
+.gramsInput {
+    flex-shrink: 0;
+    width: 5rem;
+}

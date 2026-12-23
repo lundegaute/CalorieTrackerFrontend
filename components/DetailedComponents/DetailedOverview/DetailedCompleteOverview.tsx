@@ -128,7 +128,7 @@ export default function DetailedCompleteOverview() {
                                 <DetailedPlanSummary dataSource={activePlan}/> 
                             )
                         ) : (
-                            <div className="text-slate-500 text-sm italic p-4 text-center">Ingen kaloridata tilgjengelig</div>
+                            <div className={styles.emptyMessage}>Ingen kaloridata tilgjengelig</div>
                         )}    
                 </div>
                 </aside>
@@ -140,7 +140,7 @@ export default function DetailedCompleteOverview() {
                                 <Button variant="text" onClick={() => setSelectedMealId(null)}>
                                     <KeyboardBackspaceIcon />
                                 </Button>
-                                <h1 className="text-emerald-300 font-semibold">{currentMeal}</h1>
+                                <h1 className={styles.mealTitle}>{currentMeal}</h1>
                             </div>
                             :
                             <div className="flex items-center gap-2">
@@ -196,7 +196,7 @@ export default function DetailedCompleteOverview() {
                             :
                             <DetailedMeals detailedMealDTO={activePlan.detailedMeals} setSelectedMealId={setSelectedMealId} activeMealPlanId={activePlan.id}/>    
                     ) : (
-                        <div className="text-slate-500 text-sm italic p-4 text-center">Ingen kaloridata tilgjengelig</div>
+                        <div className={styles.emptyMessage}>Ingen kaloridata tilgjengelig</div>
                     )}
                 </section>
                 {/* RIGHT PANEL */}
@@ -214,14 +214,14 @@ export default function DetailedCompleteOverview() {
                                 <MacroPieChart overviewDTO={activePlan} macroDistribution={distributionCalculation}/>
                             )
                         ) : (
-                            <div className="text-slate-500 text-sm italic p-4 text-center">Ingen kaloridata tilgjengelig</div>
+                            <div className={styles.emptyMessage}>Ingen kaloridata tilgjengelig</div>
                         )}
                     </div>
                 </aside>
                 {/* Micro Nutrient Chart section */}
                 { hasPlans && rdi && activePlan ? (
                     activePlan.microSummary && Object.keys(activePlan.microSummary).length > 0 &&(
-                        <section className={`${styles.analyticsGridSection} border border-white/10 rounded-lg px-4 py-3`}>
+                        <section className={`${styles.analyticsGridSection} ${styles.card}`}>
                             <div className={styles.toggleButtons}>
                                 <ToggleButtons names={microNutrientCalculations} value={microNutrientCalculation} setFunction={setMicroNutrientCalculation}/>
                                 <ToggleButtons names={genders} value={gender} setFunction={setGender} isDisabled={microNutrientCalculation === "Total"}/>

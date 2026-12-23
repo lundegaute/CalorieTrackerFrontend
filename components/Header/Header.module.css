@@ -1,0 +1,33 @@
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 2rem;
+    background: color-mix(in srgb, var(--app-bg-from) 70%, transparent);
+    border-bottom: 1px solid var(--app-card-border);
+    backdrop-filter: blur(12px);
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--app-accent);
+}
+
+.links {
+    display: flex;
+    gap: 1rem;
+}
+
+.link {
+    cursor: pointer;
+    transition: color 0.15s;
+}
+
+.link:hover,
+.active {
+    color: var(--app-accent);
+}

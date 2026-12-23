@@ -5,6 +5,7 @@ import AddFoodRow from "@/components/Tables/DetailedTables/AddFoodRow";
 import { DetailedDelete } from "@/Fetch/DetailedFetch/DetailedDelete";
 import {Button, TextField, Tooltip} from '@mui/material';
 import styles from "./DetailedMealComponent.module.css";
+import tableStyles from "./DetailedTable.module.css";
 import { useQueryClient } from "@tanstack/react-query";
 import DeleteIcon from '@mui/icons-material/Delete';
 import CreateIcon from '@mui/icons-material/Create';
@@ -40,13 +41,14 @@ export default function DetailedMealComponents({detailedMealDTO}: {detailedMealD
     // FIKS DETTE!!! REFETCH LISTEN ETTER AT QUANTITY ER ENDRET
     // User can choose to press enter or click outside the textbox to update quantity
     const UpdateComponentQuantity = async (component: DetailedMealComponentDTO, quantity: number) => {
+        if (Number.isNaN(quantity) || quantity === component.quantity) return;
         const request: UpdateDetailedMealComponentRequest = {
             detailedMealComponentId: component.id,
             detailedMealId: detailedMealDTO.id,
             quantity: quantity
         }
-        const res = await fetchDetailedPut("api/DetailedMealComponents", request);
-        queryClient.invalidateQueries();
+        await fetchDetailedPut("/api/DetailedMealComponents", request);
+        await queryClient.invalidateQueries({ queryKey: ["detailedOverview"] });
     }
 
     const handleKeyDownEvent = (event: any) => {
@@ -58,7 +60,7 @@ export default function DetailedMealComponents({detailedMealDTO}: {detailedMealD
     return (
         <div className={styles.tableContainer}>
             <div className={detailedMealDTO.components.length > 5 ? styles.scrollContainer : ""}>
-                <table className={styles.mainTable}>
+                <table className={`${styles.mainTable} ${tableStyles.table}`}>
                     <thead className={styles.tableHeader}>
                         <tr>
                             <th className="px-6 w-64">Name</th>
@@ -70,38 +72,39 @@ export default function DetailedMealComponents({detailedMealDTO}: {detailedMealD
                             <th className="px-6 py-4 w-32">Delete</th>
                         </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-700/40 text-sm text-slate-200">
+                    <tbody>
                         {detailedMealDTO.components.map((component: DetailedMealComponentDTO) => (
-                            <tr key={component.id} className="hover:bg-slate-700/20 transition-colors ">
-                                <td className="px-6 py-4 font-medium text-white">
+                            <tr key={component.id} >
+                                <td className={tableStyles.name}>
                                     {component.detailedFood.foodName}
                                 </td>
-                                <td className="font-semibold text-emerald-300 tabular-nums">
-                                    <div className="flex items-center justify-center gap-1 mx-auto pl-3 pr-3">
+                                <td className={tableStyles.number}>
+                                    <div className="flex items-center justify-center gap-1">
                                         <TextField 
                                             variant="standard"
+                                            className={tableStyles.gramsInput}
                                             type="number" 
                                             defaultValue={component.quantity}
                                             size="small"
                                             onKeyDown={(e) => handleKeyDownEvent(e)}
                                             onBlur={(e) => UpdateComponentQuantity(component, parseFloat(e.currentTarget.value))}
                                         />
-                                        <CreateIcon className="text-emerald-300" fontSize="inherit" />
+                                        <CreateIcon  fontSize="inherit" />
                                     </div>
                                 </td>
-                                <td className="font-semibold text-emerald-300 tabular-nums">
+                                <td className={tableStyles.number}>
                                     {component.totalCalories}
                                 </td>
-                                <td className="font-semibold text-emerald-300 tabular-nums">
+                                <td className={tableStyles.number}>
                                     {component.totalProtein}
                                 </td>
-                                <td className="font-semibold text-emerald-300 tabular-nums">
+                                <td className={tableStyles.number}>
                                     {component.totalCarbs}
                                 </td>
-                                <td className="font-semibold text-emerald-300 tabular-nums">
+                                <td className={tableStyles.number}>
                                     {component.totalFats}
                                 </td>
-                                <td className="font-semibold text-emerald-300 tabular-nums">
+                                <td className={tableStyles.number}>
                                     <Button 
                                         variant="outlined" 
                                         color="error" 
@@ -116,14 +119,14 @@ export default function DetailedMealComponents({detailedMealDTO}: {detailedMealD
                     </tbody>
                 </table>
             </div>
-            <div className="px-6 py-4 border-t border-b border-slate-700/40 bg-slate-800/20">
+            <div className={tableStyles.searchBar}>
                 <div className="w-64"> {/* Wraps search box safely outside the column matrix limits */}
                     <DetailedFoodSearch setFoodFromSearch={setFoodFromSearch}/>
                 </div>
             </div>
                 { foodFromSearch.length > 0 && (
                     <div className={foodFromSearch.length > 5 ? styles.scrollContainer : ""}>
-                        <table className={styles.mainTable}>
+                        <table className={`${styles.mainTable} ${tableStyles.table}`}>
                             <thead className={styles.tableHeader}>
                                 <tr>
                                     <th className="px-6 w-64">Name</th>
@@ -135,7 +138,7 @@ export default function DetailedMealComponents({detailedMealDTO}: {detailedMealD
                                     <th className="px-6 py-4 w-32">Add Food</th>
                                 </tr>
                             </ thead>
-                            <tbody className="divide-y divide-slate-700/40 text-sm text-slate-200">
+                            <tbody>
                                 { foodFromSearch.map((food: DetailedFoodDTO) => (
                                     <AddFoodRow 
                                         key={food.id}

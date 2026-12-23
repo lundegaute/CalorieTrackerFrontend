@@ -1,68 +1,39 @@
 @import 'devextreme/dist/css/dx.common.css';
 @import 'devextreme/dist/css/dx.dark.css';
 
-@import "tailwindcss";
+@import 'tailwindcss';
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+    --background: #ffffff;
+    --foreground: #171717;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --font-sans: var(--font-geist-sans);
+    --font-mono: var(--font-geist-mono);
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+    :root {
+        --background: #0a0a0a;
+        --foreground: #ededed;
+    }
 }
-
-
 
 /* ...existing code... */
 ::selection {
-  background: rgba(52, 211, 153, 0.35); /* emerald-400/35 */
-  color: #fff;
-}
-html, body {
-  -webkit-font-smoothing: antialiased;
-  scrollbar-gutter: stable;
+    background: color-mix(in srgb, var(--app-accent) 35%, transparent);
+    color: var(--app-text);
 }
 
-
-/* Working on creating different themes, that can be switched with button clicks in the frontend */
-
-:root[data-theme="emerald"] {
-  --color-bg-from: #0f172a;     /* slate-900 */
-  --color-bg-via: #1e293b;      /* slate-800 */
-  --color-bg-to: #065f46;       /* emerald-800 */
-  --color-accent: #34d399;      /* emerald-400 */
-  --color-text: #f1f5f9;        /* slate-100 */
-  --color-card-bg: rgba(255,255,255,0.05);
-  --color-card-border: rgba(255,255,255,0.1);
+:root {
+  --app-text-muted: color-mix(in srgb, var(--app-text) 65%, transparent);
 }
 
-:root[data-theme="ocean"] {
-  --color-bg-from: #0f172a;
-  --color-bg-via: #1e3a5f;
-  --color-bg-to: #1e40af;       /* blue-800 */
-  --color-accent: #60a5fa;      /* blue-400 */
-  --color-text: #f1f5f9;
-  --color-card-bg: rgba(255,255,255,0.05);
-  --color-card-border: rgba(255,255,255,0.1);
-}
-
-:root[data-theme="rose"] {
-  --color-bg-from: #0f172a;
-  --color-bg-via: #1e293b;
-  --color-bg-to: #9f1239;       /* rose-800 */
-  --color-accent: #fb7185;      /* rose-400 */
-  --color-text: #f1f5f9;
-  --color-card-bg: rgba(255,255,255,0.05);
-  --color-card-border: rgba(255,255,255,0.1);
+html,
+body {
+    -webkit-font-smoothing: antialiased;
+    scrollbar-gutter: stable;
 }

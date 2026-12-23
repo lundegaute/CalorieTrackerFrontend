@@ -1,25 +1,22 @@
 "use client";
-import Link from "next/link";
-import { useAuthStore } from "../Zustand/AuthStore";
-import {useRouter} from 'next/navigation';
+import { useRouter } from "next/navigation";
+import { useAuthStore } from "@/components/Zustand/AuthStore";
+import styles from "@/components/Header/Header.module.css";
 
 function LoggedIn() {
-    const logout = useAuthStore().logout;
+    const logout = useAuthStore((s) => s.logout);
     const router = useRouter();
-    async function handleLogout() {
+
+    const handleLogout = () => {
         logout();
         router.push("/Auth/Login");
-    }
+    };
 
     return (
-        <nav>
-            <ul className="">    
-                <li>
-                    <Link href={"/"} className={`hover:text-emerald-300 transition-colors`} onClick={handleLogout}>Logout</Link>
-                </li>
-            </ul>    
-        </nav> 
-    )
+        <button type="button" className={styles.link} onClick={handleLogout}>
+            Logout
+        </button>
+    );
 }
 
 export default LoggedIn;

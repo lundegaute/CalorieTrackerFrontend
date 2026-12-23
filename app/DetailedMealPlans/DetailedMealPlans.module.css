@@ -115,3 +115,15 @@
   color: #475569; /* Slate 600 */
   text-align: center;
 }
+
+.title {
+    font-size: 1.875rem;
+    font-weight: 800;
+    color: var(--app-text);
+}
+
+.subtitle {
+    margin-top: 0.25rem;
+    font-size: 0.875rem;
+    color: var(--app-text-muted);
+}

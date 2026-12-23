@@ -1,89 +1,85 @@
 import { DetailedMealDTO } from "@/Types/DetailedTypes";
-import {Button, Tooltip} from '@mui/material';
-import DeleteIcon from '@mui/icons-material/Delete';
-import AddIcon from '@mui/icons-material/Add';
+import { Button, Tooltip } from "@mui/material";
+import DeleteIcon from "@mui/icons-material/Delete";
+import AddIcon from "@mui/icons-material/Add";
 import { NewMealNameForm } from "@/components/SweetAlert/DetailedSweetAlert/NewMealNameForm";
 import { DetailedDelete } from "@/Fetch/DetailedFetch/DetailedDelete";
 import { useQueryClient } from "@tanstack/react-query";
+import styles from "./DetailedTable.module.css";
 
-
-interface params {
+interface DetailedMealsProps {
     detailedMealDTO: DetailedMealDTO[];
     setSelectedMealId: (value: number) => void;
     activeMealPlanId: number;
 }
 
-export default function DetailedMeals({detailedMealDTO, setSelectedMealId, activeMealPlanId}: params) {
+export default function DetailedMeals({ detailedMealDTO, setSelectedMealId, activeMealPlanId }: DetailedMealsProps) {
     const queryClient = useQueryClient();
-    if ( !detailedMealDTO) {
-        return (
-            <h1>No data found</h1>
-        )
-    }
+
+    const refreshMeals = () => queryClient.invalidateQueries({ queryKey: ["detailedOverview"] });
+
+    const handleDelete = async (mealId: number) => {
+        await DetailedDelete("/api/DetailedMeals", mealId);
+        await refreshMeals();
+    };
+
+    const handleAdd = async () => {
+        await NewMealNameForm("Create a new meal", "", activeMealPlanId);
+        await refreshMeals();
+    };
+
+    if (!detailedMealDTO) return <h1>No data found</h1>;
 
     return (
-        <div className="w-full overflow-x-auto rounded-xl border border-slate-700/50 bg-slate-800/40 backdrop-blur-sm shadow-xl">
-                <table className="w-full text-center border-collapse">
-                    <thead className="border-b border-slate-700/60 bg-slate-800/60 text-xs font-bold uppercase tracking-wider text-slate-400">
-                        <tr>
-                            <th className="px-6">MealName</th>
-                            <th className="px-6 py-4 w-32">Calories</th>
-                            <th className="px-6 py-4">Protein</th>
-                            <th className="px-6 py-4">Carbs</th>
-                            <th className="px-6 py-4">Fat</th>
-                            <th className="px-6 py-4">Details</th>
-                            <th className="px-6 py-4">Delete</th>
+        <div className={styles.wrapper}>
+            <table className={styles.table}>
+                <thead>
+                    <tr>
+                        <th>MealName</th>
+                        <th>Calories</th>
+                        <th>Protein</th>
+                        <th>Carbs</th>
+                        <th>Fat</th>
+                        <th>Details</th>
+                        <th>Delete</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {detailedMealDTO.map((meal) => (
+                        <tr key={meal.id}>
+                            <td className={styles.name}>{meal.name}</td>
+                            <td className={styles.number}>{meal.totalCalories}</td>
+                            <td className={styles.number}>{meal.totalProtein}</td>
+                            <td className={styles.number}>{meal.totalCarbs}</td>
+                            <td className={styles.number}>{meal.totalFats}</td>
+                            <td>
+                                <Button variant="contained" onClick={() => setSelectedMealId(meal.id)}>
+                                    Details
+                                </Button>
+                            </td>
+                            <td>
+                                <Button
+                                    variant="outlined"
+                                    color="error"
+                                    aria-label={`Delete ${meal.name}`}
+                                    onClick={() => handleDelete(meal.id)}
+                                >
+                                    <DeleteIcon />
+                                </Button>
+                            </td>
                         </tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-700/40 text-sm text-slate-200">
-                        {detailedMealDTO.map((meal: DetailedMealDTO) => (
-                            <tr key={meal.id} className="hover:bg-slate-700/20 transition-colors ">
-                                <td className="px-6 py-4 font-medium text-white">
-                                    {meal.name}
-                                </td>
-                                <td className="font-semibold text-emerald-300 tabular-nums">
-                                    {meal.totalCalories}
-                                </td>
-                                <td className="font-semibold text-emerald-300 tabular-nums">
-                                    {meal.totalProtein}
-                                </td>
-                                <td className="font-semibold text-emerald-300 tabular-nums">
-                                    {meal.totalCarbs}
-                                </td>
-                                <td className="font-semibold text-emerald-300 tabular-nums">
-                                    {meal.totalFats}
-                                </td>
-                                <td className="font-semibold text-emerald-300 tabular-nums">
-                                    <Button variant="contained" onClick={() => setSelectedMealId(meal.id)}>Details</Button>
-                                </td>
-                                <td className="font-semibold text-emerald-300 tabular-nums">
-                                    <Button 
-                                        variant="outlined" 
-                                        color="error" 
-                                        onClick={() => DetailedDelete("/api/DetailedMeals", meal.id)
-                                            .then(() => queryClient.invalidateQueries({queryKey:["detailedOverview"]}))
-                                        }>
-                                        <DeleteIcon />
-                                    </Button>
-                                </td>
-                            </tr>
-                        ))}
-                            <tr key="AddNewMeal" className="hover:bg-slate-700/20 transition-colors">
-                                <td className="py-2">
-                                    <Tooltip title="Add new Meal">
-                                        <Button 
-                                            variant="contained"
-                                            color="success" 
-                                            onClick={ async () => NewMealNameForm("Create a new meal", "", activeMealPlanId)
-                                                .then(() => queryClient.invalidateQueries({ queryKey:["detailedOverview"]}))
-                                            }>
-                                                <AddIcon fontSize="small"/>
-                                        </Button>
-                                    </Tooltip>
-                                </td>
-                            </tr>
-                    </tbody>
-                </table>
-            </div>
-    )
+                    ))}
+                    <tr>
+                        <td>
+                            <Tooltip title="Add new Meal">
+                                <Button variant="contained" onClick={handleAdd}>
+                                    <AddIcon fontSize="small" />
+                                </Button>
+                            </Tooltip>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    );
 }

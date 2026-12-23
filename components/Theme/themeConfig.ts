@@ -1,13 +1,14 @@
 import { createTheme } from '@mui/material/styles';
+import { AppTheme } from './themes';
 
-export const darkTheme = createTheme({
-  palette: {
-    mode: 'dark',
-  },
-});
-
-export const lightTheme = createTheme({
-  palette: {
-    mode: 'light',
-  },
-});
+export function createMuiTheme({ mode, colors }: AppTheme) {
+    return createTheme({
+        palette: {
+          mode,
+          primary: { main: colors.accent},
+          background: { default: colors.bgFrom, paper: colors.bgVia },
+          text: { primary: colors.text },
+          divider: colors.cardBorder,
+        },
+    });
+}

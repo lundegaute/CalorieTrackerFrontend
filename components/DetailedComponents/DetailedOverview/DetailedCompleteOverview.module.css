@@ -2,17 +2,22 @@
    DASHBOARD LAYOUT DESIGN Variables
    ========================================================================== */
 .dashboardContainer {
-  /* Layout Spacing Tokens */
-  --layout-max-width: 1500px;
-  --layout-gap: 1.5rem;         /* Equal to Tailwind's gap-6 */
-  --sidebar-min-height: 400px;
-  --table-min-height: 500px;
+    /* Layout Spacing Tokens */
+    --layout-max-width: 1500px;
+    --layout-gap: 1.5rem; /* Equal to Tailwind's gap-6 */
+    --sidebar-min-height: 400px;
+    --table-min-height: 500px;
 
-  /* Architectural Color Matrix */
-  --bg-panel-solid: rgba(30, 41, 59, 0.8);    /* Slate 800 with 80% opacity */
-  --bg-panel-trans: rgba(30, 41, 59, 0.4);    /* Slate 800 with 40% opacity */
-  --border-color-soft: rgba(71, 85, 105, 0.3); /* Slate 600 soft edge */
-  --border-color-accent: rgba(16, 185, 129, 0.3); /* Emerald 500 accent edge */
+    /* Architectural Color Matrix */
+    --bg-panel-solid: rgba(30, 41, 59, 0.8); /* Slate 800 with 80% opacity */
+    --bg-panel-trans: rgba(30, 41, 59, 0.4); /* Slate 800 with 40% opacity */
+    --border-color-soft: rgba(71, 85, 105, 0.3); /* Slate 600 soft edge */
+    --border-color-accent: rgba(
+        16,
+        185,
+        129,
+        0.3
+    ); /* Emerald 500 accent edge */
 }
 
 /* ==========================================================================
@@ -21,37 +26,36 @@
 
 /* The outer blueprint alignment wrapper */
 .dashboardContainer {
-  display: flex;
-  flex-direction: column;
-  gap: var(--layout-gap);
-  width: 100%;
-  max-width: var(--layout-max-width);
-  margin: 2rem auto 0; /* Centers the whole dashboard on large screens */
+    display: flex;
+    flex-direction: column;
+    gap: var(--layout-gap);
+    width: 100%;
+    max-width: var(--layout-max-width);
+    margin: 2rem auto 0; /* Centers the whole dashboard on large screens */
 }
 
 /* 1. TOP SECTION: THE HEADER CAP */
 .headerCap {
-  padding: 1.5rem;
-  background-color: var(--bg-panel-trans);
-  border: 1px solid var(--border-color-soft);
-  border-radius: 0.75rem; /* Clean modern rounded corners */
+    padding: 1.5rem;
+    background-color: var(--bg-panel-trans);
+    border: 1px solid var(--border-color-soft);
+    border-radius: 0.75rem; /* Clean modern rounded corners */
 }
 
 /* 2. MAIN MIDDLE SECTION: THE PROPORTIONAL BLUEPRINT GRID */
 .gridMatrix {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--layout-gap);
-  align-items: start; 
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--layout-gap);
+    align-items: start;
 }
 
 /* New grid for charts section beneath the MainGrid */
 .analyticsGridSection {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
-  margin-top: 1rem;
-  
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-top: 1rem;
 }
 .toggleButtons {
     grid-column: span 2;
@@ -60,20 +64,18 @@
 }
 
 @media (min-width: 1024px) {
-  .gridMatrix {
-    /* 🌟 THE STABILIZER: 
+    .gridMatrix {
+        /* 🌟 THE STABILIZER: 
        Left sidebar: Never shrinks below 240px, grows to 2fr
        Center table: Floats freely at 6fr
        Right sidebar: Never shrinks below 320px (perfect for charts!), grows to 3fr */
-    grid-template-columns: minmax(240px, 2fr) 6fr minmax(320px, 3fr);
-  }
+        grid-template-columns: minmax(240px, 2fr) 6fr minmax(320px, 3fr);
+    }
 
-  .analyticsGridSection {
-    grid-column: 1 / -1;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    
-    
-  }
+    .analyticsGridSection {
+        grid-column: 1 / -1;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 /* ==========================================================================
    PANEL CARD OUTLINES
@@ -81,82 +83,99 @@
 
 /* Base reusable card layout configuration */
 .panelCard {
-  padding: 1.5rem;
-  border-radius: 0.75rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 0.5rem;
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.5rem;
 }
 
 /* Left Sidebar: Macro numeric aggregations */
 .leftSidebar {
-  composes: panelCard; /* Reuses base panel card styles */
-  min-height: var(--sidebar-min-height);
-  background-color: var(--bg-panel-trans);
-  border: 1px dashed var(--border-color-soft);
-
+    composes: panelCard; /* Reuses base panel card styles */
+    min-height: var(--sidebar-min-height);
+    background-color: var(--bg-panel-trans);
+    border: 1px dashed var(--border-color-soft);
 }
 .leftComponents {
     display: flex;
     flex-direction: column;
-    
 }
 
 /* Center Section: Main Interactive Table Matrix */
 .centerTableSection {
-  composes: panelCard;
-  justify-content: start;
-  min-height: var(--table-min-height);
-  background-color: var(--bg-panel-solid);
-  border: 1px solid var(--border-color-accent);
-  box-shadow: 0 20px 25px -5px rgba(2, 44, 34, 0.15); /* Soft glowing depth shadow */
+    composes: panelCard;
+    justify-content: start;
+    min-height: var(--table-min-height);
+    background-color: var(--bg-panel-solid);
+    border: 1px solid var(--border-color-accent);
+    box-shadow: 0 20px 25px -5px rgba(2, 44, 34, 0.15); /* Soft glowing depth shadow */
 }
 
 /* Right Sidebar: Analytical Graphic Frameworks */
 .rightSidebar {
-  composes: panelCard;
-  min-height: var(--sidebar-min-height);
-  background-color: var(--bg-panel-trans);
-  border: 1px dashed var(--border-color-soft);
+    composes: panelCard;
+    min-height: var(--sidebar-min-height);
+    background-color: var(--bg-panel-trans);
+    border: 1px dashed var(--border-color-soft);
 }
 
 /* Typography Helpers for outlines */
 .outlineLabel {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  margin-bottom: 1em;
-  text-transform: uppercase;
-  color: #64748b; /* Slate 500 */
-  align-items: center;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    margin-bottom: 1em;
+    text-transform: uppercase;
+    color: #64748b; /* Slate 500 */
+    align-items: center;
 }
 
 .centerLabel {
-  composes: outlineLabel;
-  color: #34d399; /* Emerald 400 */
+    composes: outlineLabel;
+    color: #34d399; /* Emerald 400 */
 }
 
 .footerLabel {
-  font-size: 0.75rem;
-  color: #475569; /* Slate 600 */
-  text-align: center;
+    font-size: 0.75rem;
+    color: #475569; /* Slate 600 */
+    text-align: center;
 }
 
 .DropDownMenu {
-  width: 10rem;
-  background-color: var(--bg-panel-solid); 
-  color: #f8fafc;
-  padding: 0.2rem;
-  border: 1px solid rgba(71, 85, 105, 0.5);
-  border-radius: 0.5rem;
-  cursor: pointer;
+    width: 10rem;
+    background-color: var(--bg-panel-solid);
+    color: #f8fafc;
+    padding: 0.2rem;
+    border: 1px solid rgba(71, 85, 105, 0.5);
+    border-radius: 0.5rem;
+    cursor: pointer;
 }
 
 /* Styling for the PieChart Macro distribution */
 .pieChartMacroDistribution {
-  display: flex;
-  justify-content: space-between;
+    display: flex;
+    justify-content: space-between;
+}
+
+.emptyMessage {
+    padding: 1rem;
+    font-size: 0.875rem;
+    font-style: italic;
+    text-align: center;
+    color: var(--app-text-muted);
+}
+
+.mealTitle {
+    font-weight: 600;
+    color: var(--app-accent);
+}
+
+.card {
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--app-card-border);
+    border-radius: 0.5rem;
 }

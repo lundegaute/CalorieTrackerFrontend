@@ -1,0 +1,41 @@
+.menu {
+    position: fixed;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.75rem;
+}
+
+.panel,
+.toggle {
+    color: var(--app-text);
+    background: var(--app-bg-via);
+    border: 1px solid var(--app-card-border);
+    border-radius: 0.75rem;
+}
+
+.panel {
+    display: flex;
+    gap: 0.75rem;
+    padding: 0.75rem;
+}
+
+.toggle {
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+}
+
+.circle {
+    width: 2rem;
+    height: 2rem;
+    
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.circle[aria-pressed='true'] {
+    box-shadow: 0 0 0 2px var(--app-bg-via), 0 0 0 4px var(--app-text);
+}

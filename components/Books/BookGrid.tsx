@@ -101,7 +101,7 @@ export default function BookGrid() {
                 return old?.map((b) => (b.id === book.id ? book : b));
             });
             queryClient.setQueryData<BookDto[]>(['books'], (old) => {
-                return old?.map((b) => (b.series === book.series ? {...b, hex: book.hex} : b));
+                return old?.map((b) => (book.series && b.series === book.series ? {...b, hex: book.hex} : b));
             });
             return { previousBooks }; // if this fails, onError makes use of it i think
         },
@@ -167,6 +167,8 @@ export default function BookGrid() {
 
     const handleAuthorSetter = (value: number, row: BookDto) => {
         const author = authors?.find(x => x.authorId === value);
+        if (!author)
+            return row;
         return {...row, author: author};
     }
     const handleAuthorGetter = (value: AuthorDto, row: BookDto) => {
@@ -177,7 +179,9 @@ export default function BookGrid() {
         return value.genreId;
     }
     const handleGenreSetter = (value:number, row: BookDto) => {
-        var genre = genres?.find(x => x.genreId === value);
+        const genre = genres?.find(x => x.genreId === value);
+        if (!genre)
+            return row;
         return {...row, genre: genre};
     }
 

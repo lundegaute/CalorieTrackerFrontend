@@ -1,17 +1,16 @@
 import { NextResponse, NextRequest } from 'next/server';
-import { LoginUserDTO, ErrorResponse, LoginResponse } from '@/Types/types';
+import { LoginUserDTO, LoginResponse } from '@/Types/types';
 import {API_ENDPOINTS} from '@/lib/constants';
 
 export async function POST(req: NextRequest) {
-    const body: LoginUserDTO = await req.json();
     try {
+        const body: LoginUserDTO = await req.json();
         const response = await fetch(API_ENDPOINTS.LOGIN, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
             },
             body: JSON.stringify(body),
-            credentials: 'include', // Include cookies in the request
         });
 
         if (!response.ok) {
@@ -19,9 +18,10 @@ export async function POST(req: NextRequest) {
             return NextResponse.json(errorResponse.message, { status: response.status });
         }
         
-        const data = await response.json();
-        const nextResponse = NextResponse.json({data}, { status: 200});
-        nextResponse.cookies.set("token", data.token, {
+        const loginResponse = await response.json();
+        const {token, ...data} = loginResponse;
+        const nextResponse = NextResponse.json({data});
+        nextResponse.cookies.set("token", token, {
             httpOnly: true,
             secure: process.env.NODE_ENV === "production", // Use secure cookies in production
             sameSite: "lax",
