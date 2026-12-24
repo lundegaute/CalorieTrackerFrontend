@@ -31,7 +31,7 @@ export default async function RootLayout({
     const cookieStore = await cookies();
     const theme = getTheme(cookieStore.get(THEME_COOKIE)?.value);
     return (
-        <html lang="en" style={toCssVariables(theme)}>
+        <html lang="en" data-mode={theme.mode} style={toCssVariables(theme)}>
             <body className={`${inter.className} ${styles.body}`}>
                 <ThemeProvider initialThemeId={theme.id}>
                     <QueryProvider>

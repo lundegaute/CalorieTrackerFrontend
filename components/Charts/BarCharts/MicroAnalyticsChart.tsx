@@ -23,9 +23,9 @@ import {
     ValueAxis,
     ConstantLine,
     ConstantLineLabel,
-
 } from 'devextreme-react/chart';
 import { PointInfo } from 'devextreme/viz/chart';
+import { useAppTheme } from '@/components/Theme/themeProvider';
 
 interface IMicroAnalyticsChart {
     activePlan: DetailedCompleteOverviewDTO;
@@ -44,6 +44,7 @@ export default function MicroAnalyticsCharts({
     rdi,
     gender,
 }: IMicroAnalyticsChart) {
+    const { mode } = useAppTheme().theme;
     var filteredSummary: MicroSummary[] = [];
     const chartColor: Record<
         string,
@@ -68,7 +69,6 @@ export default function MicroAnalyticsCharts({
         Proximates: 'Carmine',
         Other: 'Harmony Light',
     };
-
 
     if (selectedMealId == null) {
         let microSummary = Object.values(activePlan.microSummary);
@@ -98,23 +98,27 @@ export default function MicroAnalyticsCharts({
             return filteredSummary;
         } else {
             let result = filteredSummary.map((item) => {
-                const rdiItem = rdi[item.nutrientId]?.filter((x) => age >= x.minAge && age <= x.maxAge);
-                if ( !rdiItem)
-                    return {...item, totalQuantity: null}
+                const rdiItem = rdi[item.nutrientId]?.filter(
+                    (x) => age >= x.minAge && age <= x.maxAge
+                );
+                if (!rdiItem) return { ...item, totalQuantity: null };
 
-                const rec = rdiItem.find((x) => x.gender === gender) ??
-                    rdiItem.find((x) => x.gender === "Both");
-                if ( rec && rec?.quantity === 0){
+                const rec =
+                    rdiItem.find((x) => x.gender === gender) ??
+                    rdiItem.find((x) => x.gender === 'Both');
+                if (rec && rec?.quantity === 0) {
                     return {
                         ...item,
-                        totalQuantity: 0
-                    }
+                        totalQuantity: 0,
+                    };
                 }
-                if (rec && rec?.quantity){
+                if (rec && rec?.quantity) {
                     const quant = rec.quantity;
                     return {
                         ...item,
-                        totalQuantity: Math.round(((item.totalQuantity / quant) * 1000) / 10),
+                        totalQuantity: Math.round(
+                            ((item.totalQuantity / quant) * 1000) / 10
+                        ),
                     };
                 }
             });
@@ -123,21 +127,23 @@ export default function MicroAnalyticsCharts({
     };
 
     const customizeText = (currentBar: PointInfo) => {
-        var nutrientData = filteredSummary.find((nut) => nut.nutrientId === currentBar.argument);
+        var nutrientData = filteredSummary.find(
+            (nut) => nut.nutrientId === currentBar.argument
+        );
         var nutrientName = nutrientData?.nutrientName ?? currentBar.argument;
-        if (microCalc === "Total"){
+        if (microCalc === 'Total') {
             return {
                 text: `${nutrientName}: ${currentBar.valueText}${nutrientData?.unit ?? ''}`,
             };
         } else {
             return {
-                text: `${nutrientName}: ${currentBar.valueText}%`
-            }
+                text: `${nutrientName}: ${currentBar.valueText}%`,
+            };
         }
-    }
+    };
 
     const isPercent = microCalc === MicroNutrientCalculations[1]; // isPercent === "Recommended intake"
-  
+
     return (
         <div>
             <Chart
@@ -145,6 +151,7 @@ export default function MicroAnalyticsCharts({
                 dataSource={microCalculations()}
                 animation={{ enabled: true, duration: 400 }}
                 palette={chartColor[category]}
+                theme={mode === 'dark' ? 'generic.dark' : 'generic.light'}
             >
                 <Series
                     valueField="totalQuantity"
@@ -157,11 +164,20 @@ export default function MicroAnalyticsCharts({
 
                 <ValueAxis>
                     {isPercent && (
-                        <ConstantLine value={100} extendAxis width={2} dashStyle="dash" color="#0e8b61">
-                            <ConstantLineLabel text="100%" position="outside" horizontalAlignment="right" />
+                        <ConstantLine
+                            value={100}
+                            extendAxis
+                            width={2}
+                            dashStyle="dash"
+                            color="#0e8b61"
+                        >
+                            <ConstantLineLabel
+                                text="100%"
+                                position="outside"
+                                horizontalAlignment="right"
+                            />
                         </ConstantLine>
                     )}
-
                 </ValueAxis>
 
                 <Tooltip
@@ -175,7 +191,7 @@ export default function MicroAnalyticsCharts({
                     horizontalAlignment="center"
                     columnCount={3}
                     itemTextPosition="right"
-                    font={{ color: '#94a3b8', size: 12, weight: 600 }}
+                    font={{ color: mode === 'dark' ? '#94a3b8' : '#525252', size: 12, weight: 600 }}
                 />
             </Chart>
         </div>

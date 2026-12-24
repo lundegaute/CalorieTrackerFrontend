@@ -26,7 +26,7 @@ export function ToggleButtons({ names, value, setFunction, isDisabled = false }:
                 onChange={handleChange}
             >
                 {names.map((name: string) => (
-                    <ToggleButton key={name} value={name}>{name}</ToggleButton>
+                    <ToggleButton key={name} value={name} sx={{ color: 'text.primary' }}>{name}</ToggleButton>
                 ))}
             </ToggleButtonGroup>
         </div>

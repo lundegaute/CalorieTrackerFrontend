@@ -29,7 +29,7 @@ function ThemeProvider({ initialThemeId, children }: PropsWithChildren<{ initial
         variables.forEach(([name, value]) => {
             document.documentElement.style.setProperty(name, value);
         });
-
+        document.documentElement.dataset.mode = newTheme.mode;
         document.cookie = `${THEME_COOKIE}=${newTheme.id}; path=/; max-age=${ONE_YEAR_SECONDS}; samesite=lax`;
         setTheme(newTheme);
     };

@@ -3,9 +3,9 @@
     --layout-gap: 1.5rem;
     --sidebar-min-height: 400px;
     --table-min-height: 500px;
-    --bg-panel-solid: rgba(30, 41, 59, 0.8);
-    --bg-panel-trans: rgba(30, 41, 59, 0.4);
-    --border-color-soft: rgba(71, 85, 105, 0.3);
+    --bg-panel-solid: var(--app-panel-strong);
+    --bg-panel-trans: var(--app-panel);
+    --border-color-soft: var(--app-panel-border);
 
     display: flex;
     flex-direction: column;

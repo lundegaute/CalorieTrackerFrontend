@@ -1,0 +1,32 @@
+.card {
+    padding: 1.25rem;
+    background-color: var(--app-card-bg);
+    border: 1px solid var(--app-card-border);
+    border-radius: 0.75rem;
+    transition: background-color 0.15s;
+}
+
+.card:hover {
+    background-color: color-mix(in srgb, var(--app-text) 10%, transparent);
+}
+
+.clickable {
+    cursor: pointer;
+}
+
+.status {
+    font-size: 0.75rem;
+    letter-spacing: 0.025em;
+    text-transform: uppercase;
+    color: var(--app-text-muted);
+}
+
+.title {
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.description {
+    font-size: 0.875rem;
+    color: var(--app-text-muted);
+}

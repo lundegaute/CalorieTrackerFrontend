@@ -16,3 +16,8 @@
 .DropDownMenu:focus {
     border-color: var(--app-accent);
 }
+
+:root[data-mode="light"] .DropDownMenu {
+    color: var(--app-text);
+    background-color: #ffffff;
+}

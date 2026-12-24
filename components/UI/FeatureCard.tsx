@@ -1,38 +1,45 @@
 'use client';
-import { useState } from 'react';
+import { KeyboardEvent, useState } from 'react';
 import { StatusDot } from './StatusDot';
-import { Button } from '@mui/material';
+import styles from './FeatureCard.module.css';
 
-interface IFeatureCard {
+const statusUI = {
+    done: { color: 'bg-emerald-500', label: 'Done', next: 'planned' },
+    planned: { color: 'bg-rose-500', label: 'Planned', next: 'wip' },
+    wip: { color: 'bg-amber-400', label: 'In Progress', next: 'done' },
+} as const;
+
+interface FeatureCardProps {
     title: string;
     description: string;
-    status: 'done' | 'wip' | 'planned';
+    status: keyof typeof statusUI;
     isClickable?: boolean;
 }
 
-export function FeatureCard({ title, description, status, isClickable = false }: IFeatureCard) {
-    //const statuses = ['done', 'wip', 'planned'];
+export function FeatureCard({ title, description, status, isClickable = false }: FeatureCardProps) {
     const [activeStatus, setActiveStatus] = useState(status);
-    const nextStatus = {done: 'planned', planned: 'wip', wip: 'done'} as const;
-    const statusUI = {
-       done:    { color: 'bg-emerald-500', label: 'Done' },
-       wip:     { color: 'bg-amber-400',   label: 'In Progress' },
-       planned: { color: 'bg-rose-500',    label: 'Planned' },
-   } as const;
+    const { color, label, next } = statusUI[activeStatus];
 
-    const changeStatusWithClick = () => setActiveStatus(nextStatus[activeStatus]);
+    const goToNextStatus = () => setActiveStatus(next);
 
+    const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+        goToNextStatus();
+    };
+
+    const clickProps = isClickable
+        ? { role: 'button', tabIndex: 0, onClick: goToNextStatus, onKeyDown: handleKeyDown }
+        : {};
 
     return (
-        <div tabIndex={isClickable ? 0 : undefined} onClick={ isClickable ? changeStatusWithClick : undefined} className={`group relative rounded-xl border border-white/10 bg-white/5 p-5 backdrop-blur-sm hover:bg-white/10 transition`}>
+        <div className={`${styles.card} ${isClickable ? styles.clickable : ''}`} {...clickProps}>
             <div className="flex items-center gap-2 mb-2">
-                <StatusDot className={statusUI[activeStatus].color} />
-                <span className="text-xs uppercase tracking-wide text-slate-400">
-                    {statusUI[activeStatus].label}
-                </span>
+                <StatusDot className={color} />
+                <span className={styles.status}>{label}</span>
             </div>
-            <h4 className="font-semibold mb-2">{title}</h4>
-            <p className="text-sm text-slate-300">{description}</p>
+            <h4 className={styles.title}>{title}</h4>
+            <p className={styles.description}>{description}</p>
         </div>
     );
 }

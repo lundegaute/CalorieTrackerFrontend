@@ -1,9 +1,9 @@
 .wrapper {
     overflow-x: auto;
-        background-color: rgba(30, 41, 59, 0.4);
-    border: 1px solid rgba(51, 65, 85, 0.5);
+    background-color: var(--app-panel);
+    border: 1px solid var(--app-table-border);
     border-radius: 0.75rem;
-    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+    box-shadow: var(--app-panel-shadow);
     backdrop-filter: blur(4px);
 }
 

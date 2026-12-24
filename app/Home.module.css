@@ -1,0 +1,22 @@
+.title {
+    color: transparent;
+    background: linear-gradient(to right, var(--app-accent), color-mix(in srgb, var(--app-accent) 60%, var(--app-text)));
+    background-clip: text;
+}
+
+.mutedText {
+    color: var(--app-text-muted);
+}
+
+.button {
+    color: var(--app-bg-from);
+    background-color: var(--app-accent);
+}
+
+.button:hover {
+    filter: brightness(1.1);
+}
+
+.link {
+    color: var(--app-accent);
+}

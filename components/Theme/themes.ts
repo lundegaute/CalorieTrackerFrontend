@@ -1,10 +1,9 @@
-
-import type { CSSProperties } from "react";
+import type { CSSProperties } from 'react';
 
 export interface AppTheme {
     id: string;
     name: string;
-    mode: "dark" | "light",
+    mode: 'dark' | 'light';
     colors: {
         bgFrom: string;
         bgVia: string;
@@ -16,13 +15,13 @@ export interface AppTheme {
     };
 }
 
-export const THEME_COOKIE = "theme";
+export const THEME_COOKIE = 'theme';
 
 export const themes: AppTheme[] = [
     {
         id: 'emerald',
         name: 'Emerald',
-        mode: "dark",
+        mode: 'dark',
         colors: {
             bgFrom: '#0f172a',
             bgVia: '#1e293b',
@@ -36,7 +35,7 @@ export const themes: AppTheme[] = [
     {
         id: 'ocean',
         name: 'Ocean',
-        mode: "dark",
+        mode: 'dark',
         colors: {
             bgFrom: '#0f172a',
             bgVia: '#1e3a5f',
@@ -50,7 +49,7 @@ export const themes: AppTheme[] = [
     {
         id: 'dark',
         name: 'Dark',
-        mode: "dark",
+        mode: 'dark',
         colors: {
             bgFrom: '#0a0a0a',
             bgVia: '#171717',
@@ -64,7 +63,7 @@ export const themes: AppTheme[] = [
     {
         id: 'light',
         name: 'Light',
-        mode: "light",
+        mode: 'light',
         colors: {
             bgFrom: '#f8fafc',
             bgVia: '#f1f5f9',
@@ -76,9 +75,79 @@ export const themes: AppTheme[] = [
         },
     },
     {
+        id: 'dark-grey',
+        name: 'Dark Grey',
+        mode: 'dark',
+        colors: {
+            bgFrom: '#262626',
+            bgVia: '#262626',
+            bgTo: '#262626',
+            accent: '#fbbf24',
+            text: '#f5f5f5',
+            cardBg: 'rgba(255, 255, 255, 0.05)',
+            cardBorder: 'rgba(255, 255, 255, 0.1)',
+        },
+    },
+    {
+        id: 'light-grey',
+        name: 'Light Grey',
+        mode: 'light',
+        colors: {
+            bgFrom: '#e5e5e5',
+            bgVia: '#e5e5e5',
+            bgTo: '#e5e5e5',
+            accent: '#1d4ed8',
+            text: '#171717',
+            cardBg: 'rgba(255, 255, 255, 0.6)',
+            cardBorder: 'rgba(0, 0, 0, 0.15)',
+        },
+    },
+        {
+        id: 'mint',
+        name: 'Mint',
+        mode: 'light',
+        colors: {
+            bgFrom: '#f0fdf4',
+            bgVia: '#dcfce7',
+            bgTo: '#bbf7d0',
+            accent: '#166534',
+            text: '#052e16',
+            cardBg: 'rgba(255, 255, 255, 0.6)',
+            cardBorder: 'rgba(0, 0, 0, 0.12)',
+        },
+    },
+    {
+        id: 'sky',
+        name: 'Sky',
+        mode: 'light',
+        colors: {
+            bgFrom: '#f0f9ff',
+            bgVia: '#e0f2fe',
+            bgTo: '#bae6fd',
+            accent: '#0369a1',
+            text: '#082f49',
+            cardBg: 'rgba(255, 255, 255, 0.6)',
+            cardBorder: 'rgba(0, 0, 0, 0.12)',
+        },
+    },
+    {
+        id: 'blush',
+        name: 'Blush',
+        mode: 'light',
+        colors: {
+            bgFrom: '#fff1f2',
+            bgVia: '#ffe4e6',
+            bgTo: '#fecdd3',
+            accent: '#be123c',
+            text: '#4c0519',
+            cardBg: 'rgba(255, 255, 255, 0.6)',
+            cardBorder: 'rgba(0, 0, 0, 0.12)',
+        },
+    },
+    {
         id: 'rose',
         name: 'Rose',
-        mode: "dark",
+        mode: 'dark',
         colors: {
             bgFrom: '#0f172a',
             bgVia: '#1e293b',
@@ -89,13 +158,11 @@ export const themes: AppTheme[] = [
             cardBorder: 'rgba(255, 255, 255, 0.1)',
         },
     },
-]
-
+];
 
 export function getTheme(id?: string) {
-    return themes.find(theme => theme.id === id) ?? themes[0];
+    return themes.find((theme) => theme.id === id) ?? themes[0];
 }
-
 
 export function toCssVariables({ colors }: AppTheme): CSSProperties {
     return {

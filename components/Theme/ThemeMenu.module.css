@@ -22,14 +22,19 @@
     right: 0;
     bottom: calc(100% + 0.75rem);
     display: flex;
+    flex-wrap: wrap-reverse;
     gap: 0.75rem;
-    width: max-content;
+    box-sizing: content-box;
+    width: 10.25rem;
     padding: 0.75rem;
     visibility: hidden;
     opacity: 0;
     transform: translateY(0.5rem) scale(0.95);
     transform-origin: bottom right;
-    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+    transition:
+        opacity 0.2s ease,
+        transform 0.2s ease,
+        visibility 0.2s;
 }
 
 .panelOpen {
@@ -52,11 +57,13 @@
 .circle {
     width: 2rem;
     height: 2rem;
-    
+
     border-radius: 50%;
     cursor: pointer;
 }
 
 .circle[aria-pressed='true'] {
-    box-shadow: 0 0 0 2px var(--app-bg-via), 0 0 0 4px var(--app-text);
+    box-shadow:
+        0 0 0 2px var(--app-bg-via),
+        0 0 0 4px var(--app-text);
 }

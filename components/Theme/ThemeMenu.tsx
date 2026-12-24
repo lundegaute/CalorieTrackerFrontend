@@ -17,7 +17,7 @@ export default function ThemeMenu() {
         <div className={styles.menu} tabIndex={-1} onBlur={handleBlur}>
                 <div className={`${styles.panel} ${isOpen ? styles.panelOpen : ""}`}>
                     {themes.map((theme) => (
-                        <button
+                        <button 
                             key={theme.id}
                             type="button"
                             className={styles.circle}
