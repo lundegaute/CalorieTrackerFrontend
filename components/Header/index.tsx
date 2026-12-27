@@ -11,9 +11,10 @@ const homeLink = { href: "/", label: "Home" };
 const aboutLink = { href: "/Aboutme", label: "About Me" };
 
 const memberLinks = [
+    { href: "/Checklists", label: "Checklists" },
     { href: "/Meals", label: "Meals" },
     { href: "/DetailedMealPlans", label: "Detailed Mealplans" },
-    { href: "/Books", label: "Boka mi" },
+    { href: "/Books", label: "My Books" },
 ];
 
 const guestLinks = [

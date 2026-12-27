@@ -1,0 +1,25 @@
+/* 
+'--app-bg-from': colors.bgFrom,
+        '--app-bg-via': colors.bgVia,
+        '--app-bg-to': colors.bgTo,
+        '--app-accent': colors.accent,
+        '--app-text': colors.text,
+        '--app-card-bg': colors.cardBg,
+        '--app-card-border': colors.cardBorder,
+*/
+
+
+.checklistPageContainer {
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--app-text);
+    gap: 1rem;
+}
+
+.checklistPageTitle {
+    font-size: 2rem;
+    font-weight: 600;
+}

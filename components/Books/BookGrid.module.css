@@ -28,6 +28,14 @@
 }
 /* Default color settings for the grid ------------------ */
 
+.GeneralFormContainer {
+    margin-top: 1.5rem;
+}
 
-
-
+/* Keeps the browser's calendar icon visible in both dark and light themes */
+.GeneralFormContainer input[type='date'] {
+    color-scheme: dark;
+}
+:root[data-mode='light'] .GeneralFormContainer input[type='date'] {
+    color-scheme: light;
+}

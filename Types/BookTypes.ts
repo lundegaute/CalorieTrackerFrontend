@@ -46,17 +46,26 @@ export type UpdateBookColorRequest = {
 
 export type AddBookRequest = {
     title: string,
+    authorId: number,
+    genreId: number,
     series: string | null,
-    pages: number | null,
+    pages: number,
     startedReading: string | null,
+    endedReading: string | null,
     releaseYear: number,
 }
 
-export type fieldType = 'string' | 'date' | 'number';
+export type fieldType = 'string' | 'date' | 'number' | 'select';
+
+export type SelectOption = {
+    value: number | string,
+    label: string,
+}
 
 export interface FieldConfig<T> {
     name: keyof T & string;
     label: string;
     type: fieldType;
     required?: boolean;
+    options?: SelectOption[]; // Only used when type is 'select'
 }

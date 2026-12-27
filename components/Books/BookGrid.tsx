@@ -1,9 +1,9 @@
 'use client';
 import styles from './BookGrid.module.css';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect } from 'react';
 import {GridActionsCell, GridColDef, GridRow, GridRowProps, GridSingleSelectColDef } from '@mui/x-data-grid';
 import { BaseGrid } from '@/components/DataGrids/BaseGrid';
-import { AddBookRequest, AuthorDto, BookDto, FieldConfig, GenreDto, UpdateBookColorRequest, UpdateBookRequest } from '@/Types/BookTypes';
+import { AddBookRequest, AuthorDto, BookDto, GenreDto, UpdateBookColorRequest, UpdateBookRequest } from '@/Types/BookTypes';
 import { ColorPicker } from './ColorCell';
 import { useQueryClient, useQuery, useMutation } from '@tanstack/react-query';
 import { useAuthStore } from '../Zustand/AuthStore';
@@ -13,14 +13,13 @@ import { fetchDetailedPost } from '@/Fetch/fetchDetailedPost';
 import { authorsQueryOptions, booksQueryOptions, genresQueryOptions } from '@/Fetch/TanstackQueryOptions/QueryOptions';
 import { fetchDetailedPut } from '@/Fetch/DetailedFetch/DetailedPut';
 import { GeneralForm } from '../Form/GeneralForm';
-import { bookFormFields } from './BookFormFields';
+import { getBookFormFields } from './BookFormFields';
 
 export default function BookGrid() {
     const isInitialized = useAuthStore((s) => s.isInitialized);
     const user = useAuthStore((s) => s.user);
     const router = useRouter();
     const queryClient = useQueryClient();
-    const [addBook, setAddBook] = useState<AddBookRequest>();
 
     useEffect(() => {
         if (isInitialized && !user) router.replace('/Auth/Login');
@@ -185,9 +184,11 @@ export default function BookGrid() {
         return {...row, genre: genre};
     }
 
-    const onSubmit = (values: Record<string, string | Date | number>) => {
-
-    }
+    const handleAddBook = async (book: AddBookRequest) => {
+        console.log(book);
+        return;
+        // TODO: call the backend here. book matches the body of POST /Book/Add
+    };
 
     const columns: GridColDef<BookDto>[] = [
         {
@@ -307,7 +308,12 @@ export default function BookGrid() {
                 }}
             />
             <div className={styles.GeneralFormContainer}>
-                <GeneralForm<AddBookRequest> title={"Add Book"} submitLabel='Add book' fields={bookFormFields}/>
+                <GeneralForm<AddBookRequest>
+                    title="Add Book"
+                    submitLabel="Add book"
+                    fields={getBookFormFields(authors, genres)}
+                    onSubmit={handleAddBook}
+                />
             </div>
         </div>
     );
