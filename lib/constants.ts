@@ -34,6 +34,7 @@ export const API_ENDPOINTS = {
     BOOKS: `${BASE_URL}/Book/GetBooks`,
     BOOKS_AUTHORS: `${BASE_URL}/Book/GetAuthors`,
     BOOKS_GENRES: `${BASE_URL}/Book/GetGenres`,
+    BOOKS_ADD: `${BASE_URL}/Book/Add`,
     BOOKS_UPDATE: `${BASE_URL}/Book/Update`,
     BOOKS_UPDATE_HEX: `${BASE_URL}/Book/UpdateHex`,
 }
