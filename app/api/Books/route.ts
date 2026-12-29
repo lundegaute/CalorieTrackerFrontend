@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { Fail } from "@/HelperFunctions/ApiResponseFail";
 import { ApiResponse } from "@/Types/DetailedTypes";
 import { BookDto } from "@/Types/BookTypes";
+import { PostToApi } from "@/HelperFunctions/PostToApi";
 
 export async function GET(req: NextRequest) {
     const token = req.cookies.get("token")?.value;
@@ -20,4 +21,8 @@ export async function GET(req: NextRequest) {
     }
     const response: ApiResponse<BookDto[]> = await res.json();
     return NextResponse.json(response, {status: res.status});
+}
+
+export async function POST(req: NextRequest) {
+    return await PostToApi(req, API_ENDPOINTS.BOOKS_ADD);
 }
