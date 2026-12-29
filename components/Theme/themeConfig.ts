@@ -3,6 +3,13 @@ import { AppTheme } from './themes';
 
 export function createMuiTheme({ mode, colors }: AppTheme) {
     return createTheme({
+        components: {
+            MuiPopover: {
+                defaultProps: {
+                    disableScrollLock: true,
+                },
+            },
+        },
         palette: {
           mode,
           primary: { main: colors.accent},

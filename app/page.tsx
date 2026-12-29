@@ -6,7 +6,7 @@ export default function Home() {
     return (
         <>
             <section className="max-w-4xl mx-auto pt-10 md:pt-20">
-                <h2>className={`text-4xl md:text-5xl font-extrabold leading-tight ${styles.title}`}
+                <h2 className={`text-4xl md:text-5xl font-extrabold leading-tight ${styles.title}`}>
                     Track Calories with ease.
                 </h2>
                 <p className={`mt-6 text-lg max-w-2xl ${styles.mutedText}`}>

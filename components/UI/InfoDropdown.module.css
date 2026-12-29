@@ -3,7 +3,8 @@
     background-color: var(--app-card-bg);
     border: 1px solid color-mix(in srgb, var(--app-accent) 30%, transparent);
     border-radius: 0.5rem;
-    width: 50%;
+    width: 70%;
+    
 }
 
 .header {
@@ -11,7 +12,6 @@
     align-items: center;
     justify-content: space-between;
     width: 100%;
-    max-width: 60rem;
     cursor: pointer;
 }
 

@@ -2,6 +2,7 @@
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
+    
 }
 
 .example + .example {
@@ -28,4 +29,28 @@
     border-radius: 0.25rem;
     background-color: color-mix(in srgb, var(--app-accent) 15%, transparent);
     color: var(--app-text);
+}
+
+/* Code and preview side by side, with equal height. The preview wraps below when space is tight */
+.columns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+.codeColumn {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    flex: 2 1 28rem;
+    min-width: 0;
+}
+
+.preview {
+    flex: 1 1 16rem;
+    min-width: 0;
+    padding: 1rem;
+    background-color: #1e1e1e;
+    border: 1px solid color-mix(in srgb, var(--app-accent) 30%, transparent);
+    border-radius: 0.5rem;
+    color: #f1f5f9;
 }

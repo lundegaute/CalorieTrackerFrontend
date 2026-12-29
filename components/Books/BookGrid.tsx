@@ -15,6 +15,32 @@ import { fetchDetailedPut } from '@/Fetch/DetailedFetch/DetailedPut';
 import { GeneralForm } from '../Form/GeneralForm';
 import { getBookFormFields } from './BookFormFields';
 
+
+const GetTextColor = (hex: string): string => {
+        if (!hex)
+            hex = "#ffffff";
+        hex = hex.replace('#', '');
+        const r = parseInt(hex.slice(0, 2), 16);
+        const g = parseInt(hex.slice(2, 4), 16);
+        const b = parseInt(hex.slice(4, 6), 16);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        return brightness > 150 ? '#3f3d3d' : '#e4e0e0';
+    };
+
+    const CustomizeRow = (props: GridRowProps) => {
+        const row = props.row as BookDto;
+        return (
+            <GridRow
+                {...props}
+                style={{
+                    ...props.style,
+                    backgroundColor: row.hex,
+                    color: GetTextColor(row.hex),
+                }}
+            />
+        );
+    };
+
 export default function BookGrid() {
     const isInitialized = useAuthStore((s) => s.isInitialized);
     const user = useAuthStore((s) => s.user);
@@ -125,44 +151,16 @@ export default function BookGrid() {
         [bookMutation]
     );
 
-    /* const colorMutation = useMutation({
-        mutationFn: (body: UpdateBookColorRequest) => 
-    }) */
-
     const saveColorChange = async (hex: string, rowId: number) => {
         if (!books)
             return;
         const book = books.find(x => x.id === rowId);
         if (!book)
             return;
-        book.hex = hex;
-        await bookMutation.mutateAsync(book);
+        await bookMutation.mutateAsync({...book, hex: hex});
     };
 
-    const GetTextColor = (hex: string): string => {
-        if (!hex)
-            hex = "#ffffff";
-        hex = hex.replace('#', '');
-        const r = parseInt(hex.slice(0, 2), 16);
-        const g = parseInt(hex.slice(2, 4), 16);
-        const b = parseInt(hex.slice(4, 6), 16);
-        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
-        return brightness > 150 ? '#3f3d3d' : '#e4e0e0';
-    };
-
-    const CustomizeRow = (props: GridRowProps) => {
-        const row = props.row as BookDto;
-        return (
-            <GridRow
-                {...props}
-                style={{
-                    ...props.style,
-                    backgroundColor: row.hex,
-                    color: GetTextColor(row.hex),
-                }}
-            />
-        );
-    };
+    
 
     const handleAuthorSetter = (value: number, row: BookDto) => {
         const author = authors?.find(x => x.authorId === value);
